@@ -94,7 +94,7 @@ function init() {
   direction = "RIGHT";
   score = 0;
   level = 1;
-  speed = 150;
+  speed = 180;
   food = randomFood();
   updateUI();
 }
@@ -191,12 +191,16 @@ function draw() {
   if (headX === food.x && headY === food.y) {
     score++;
 
-    if (score % 5 === 0) {
-      level++;
-      speed -= 10;
-      clearInterval(game);
-      game = setInterval(draw, speed);
-    }
+    // Smooth level system
+if (score % 5 === 0) {
+  level++;
+
+  // Reduce speed very slowly (minimum limit)
+  speed = Math.max(90, speed - 5);
+
+  clearInterval(game);
+  game = setInterval(draw, speed);
+}
 
     food = randomFood();
   } else {
